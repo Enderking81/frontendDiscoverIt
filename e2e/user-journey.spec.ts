@@ -88,6 +88,21 @@ test.describe.serial('Usuario registrado', () => {
     await expect(page.locator('.info-row', { hasText: 'Ubicación' })).toContainText('Rosario');
   });
 
+  test('elige sus categorías preferidas y las conserva al recargar', async ({ page }) => {
+    await login(page);
+    await page.goto('/profile');
+    await page.getByRole('button', { name: 'Editar perfil' }).click();
+    await page.locator('.chip-option', { hasText: 'Museos' }).click();
+    await page.locator('.chip-option', { hasText: 'Bares' }).click();
+    await page.getByRole('button', { name: 'Guardar cambios' }).click();
+
+    await expect(page.locator('.pref-chip', { hasText: 'Museos' })).toBeVisible();
+    await expect(page.locator('.pref-chip', { hasText: 'Bares' })).toBeVisible();
+
+    await page.reload();
+    await expect(page.locator('.pref-chip')).toHaveCount(2);
+  });
+
   test('no puede entrar al panel de administración', async ({ page }) => {
     await login(page);
     await page.goto('/admin');
