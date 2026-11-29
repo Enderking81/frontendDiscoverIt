@@ -56,6 +56,7 @@ export interface MyProfile extends User {
   Profile: Profile | null;
   Recommendations: Array<Omit<Recommendation, 'idUser' | 'User'> & { Place_Product: Pick<Place, 'id' | 'name'> | null }>;
   stats: { recommendations: number; favorites: number };
+  Categories: Array<Pick<Category, 'id' | 'name'>>;
 }
 
 export interface AdminStats {
@@ -70,7 +71,7 @@ export type Rating = 1 | 2 | 3 | 4 | 5;
 export type PlaceFilters = { categoryId?: number; search?: string };
 export type PlaceInput = Partial<Omit<Place, 'id' | 'average_rating' | 'Category'>>;
 export type CategoryInput = Pick<Category, 'name'> & Partial<Pick<Category, 'description'>>;
-export type ProfileInput = Partial<Pick<User, 'nickname'> & Profile>;
+export type ProfileInput = Partial<Pick<User, 'nickname'> & Profile> & { categoryIds?: number[] };
 export type RecommendationInput = { points: Rating; description?: string };
 
 export interface ApiError {

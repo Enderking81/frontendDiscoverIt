@@ -5,9 +5,10 @@ import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
 import { UserService } from '../../core/services/user.service';
+import { CategoryService } from '../../core/services/category.service';
 import { FavoriteService } from '../../core/services/favorite.service';
 import { ToastService } from '../../core/services/toast.service';
-import { MyProfile, Place, ProfileInput, User } from '../../core/models';
+import { Category, MyProfile, Place, ProfileInput, User } from '../../core/models';
 import { PlaceCardComponent } from '../../components/place-card/place-card.component';
 
 interface ProfileForm {
@@ -27,6 +28,7 @@ interface ProfileForm {
 export class ProfileComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly userService = inject(UserService);
+  private readonly categoryService = inject(CategoryService);
   private readonly favoriteService = inject(FavoriteService);
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
@@ -39,6 +41,10 @@ export class ProfileComponent implements OnInit {
   editing = false;
   saving = false;
   form: ProfileForm = { nickname: '', bio: '', location: '', birthdate: '' };
+
+  // categorías disponibles y selección en curso durante la edición
+  allCategories: Category[] = [];
+  selectedCategoryIds: number[] = [];
 
   confirmingDelete = false;
   deleting = false;
@@ -92,7 +98,19 @@ export class ProfileComponent implements OnInit {
       location: data?.location ?? '',
       birthdate: data?.birthdate ?? ''
     };
+    this.selectedCategoryIds = (this.profile?.Categories ?? []).map((c) => c.id);
     this.editing = true;
+    this.categoryService.list().subscribe((categories) => (this.allCategories = categories));
+  }
+
+  isSelected(id: number): boolean {
+    return this.selectedCategoryIds.includes(id);
+  }
+
+  toggleCategory(id: number) {
+    this.selectedCategoryIds = this.isSelected(id)
+      ? this.selectedCategoryIds.filter((c) => c !== id)
+      : [...this.selectedCategoryIds, id];
   }
 
   cancelEdit() {
@@ -111,7 +129,8 @@ export class ProfileComponent implements OnInit {
       nickname,
       bio: this.form.bio.trim() || null,
       location: this.form.location.trim() || null,
-      birthdate: this.form.birthdate || null
+      birthdate: this.form.birthdate || null,
+      categoryIds: this.selectedCategoryIds
     };
 
     this.saving = true;
