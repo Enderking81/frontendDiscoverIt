@@ -12,7 +12,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
-      const body = err.error as ApiError | null;
+      // si la respuesta no era JSON (ej: el servidor devolvió una página HTML), err.error no es un ApiError
+      const body = typeof err.error?.error === 'string' ? (err.error as ApiError) : null;
 
       if (err.status === 401 && auth.isLoggedIn()) {
         toast.show('Tu sesión venció, volvé a iniciar sesión', 'info');

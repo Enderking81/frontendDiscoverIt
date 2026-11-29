@@ -42,6 +42,17 @@
           <label for="birthdate">Fecha de nacimiento</label>
           <input id="birthdate" name="birthdate" type="date" [(ngModel)]="form.birthdate" />
         </div>
+        <div class="edit-field">
+          <span class="field-label" id="pref-label">Categorías preferidas</span>
+          <div class="chip-list" role="group" aria-labelledby="pref-label">
+            @for (category of allCategories; track category.id) {
+              <button type="button" class="chip-option" [class.selected]="isSelected(category.id)"
+                      [attr.aria-pressed]="isSelected(category.id)" (click)="toggleCategory(category.id)">
+                {{ category.name }}
+              </button>
+            }
+          </div>
+        </div>
         <div class="edit-actions">
           <button type="button" class="btn-cancel" (click)="cancelEdit()" [disabled]="saving">Cancelar</button>
           <button type="submit" class="btn-save" [disabled]="saving">
@@ -116,6 +127,20 @@
           <div class="info-row"><span class="info-key">Nacimiento</span><span class="info-val">{{ profile.Profile!.birthdate | date: 'dd/MM/yyyy' }}</span></div>
         }
         <div class="info-row"><span class="info-key">Miembro desde</span><span class="info-val">{{ profile.createdAt | date: 'MMMM yyyy' }}</span></div>
+
+        <!-- categorías preferidas -->
+        <div class="pref-block">
+          <span class="info-key">Categorías preferidas</span>
+          @if (profile.Categories.length > 0) {
+            <ul class="chip-list" role="list" aria-label="Categorías preferidas">
+              @for (category of profile.Categories; track category.id) {
+                <li class="pref-chip">{{ category.name }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="pref-empty">Todavía no elegiste categorías. Editá tu perfil para sumar las que más te gusten.</p>
+          }
+        </div>
 
         <!-- baja de la cuenta -->
         <div class="danger-zone">

@@ -66,6 +66,14 @@ describe('Interceptores HTTP', () => {
       expect(toast.show).toHaveBeenCalledWith('Ya recomendaste este lugar', 'error');
     });
 
+    it('si la respuesta no es JSON no muestra el error técnico al usuario', () => {
+      http.get(api).subscribe({ error: () => undefined });
+      // así llega cuando el servidor devuelve HTML: el error trae el SyntaxError del parseo, no un mensaje de la API
+      const parseFailure = { error: new SyntaxError("Unexpected token '<'"), text: '<!DOCTYPE html>' };
+      backend.expectOne(api).flush(parseFailure, { status: 502, statusText: 'Bad Gateway' });
+      expect(toast.show).toHaveBeenCalledWith('Ocurrió un error inesperado', 'error');
+    });
+
     it('avisa cuando el servidor no responde', () => {
       http.get(api).subscribe({ error: () => undefined });
       backend.expectOne(api).error(new ProgressEvent('error'));

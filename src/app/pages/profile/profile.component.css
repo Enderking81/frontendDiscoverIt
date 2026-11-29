@@ -66,8 +66,6 @@
 .btn-edit:hover { background: rgba(91,110,191,0.15); }
 .btn-edit svg { width: 14px; height: 14px; }
 
-.exito-msg { font-size: 0.82rem; color: #22c55e; font-weight: 500; margin: 0; }
-
 /* formulario de edición */
 .edit-form {
   width: 100%; max-width: 400px;
@@ -92,8 +90,6 @@
 .edit-field textarea:focus { border-color: var(--color-accent); background: var(--color-surface); }
 
 .char-count { font-size: 0.72rem; color: var(--color-mid); text-align: right; }
-
-.edit-error { font-size: 0.8rem; color: var(--color-danger); margin: 0; }
 
 .edit-actions { display: flex; gap: 0.6rem; justify-content: flex-end; }
 
@@ -178,8 +174,6 @@
 .star-mini.full { fill: #f59e0b; stroke: #f59e0b; }
 
 /* info card / accesos */
-.quick-links-card { margin-top: 0; }
-
 .info-row {
   display: flex; justify-content: space-between; align-items: center;
   padding: 0.6rem 0; border-bottom: 1px solid var(--color-border);
@@ -262,6 +256,36 @@
   margin: 0;
   line-height: 1.6;
 }
+
+/* categorías preferidas */
+.field-label { font-size: 0.8rem; font-weight: 600; color: var(--color-mid); }
+
+.pref-block { display: flex; flex-direction: column; gap: 0.6rem; padding-top: 0.8rem; font-size: 0.85rem; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+
+.pref-chip,
+.chip-option {
+  border-radius: 100px; padding: 0.35rem 0.9rem;
+  font-size: 0.8rem; font-weight: 600; font-family: inherit;
+  border: 1.5px solid var(--color-border);
+}
+
+.pref-chip {
+  background: rgba(91,110,191,0.08); color: var(--color-accent-text);
+  border-color: rgba(91,110,191,0.2);
+}
+
+.chip-option {
+  background: transparent; color: var(--color-text-soft);
+  cursor: pointer; transition: var(--transition);
+}
+.chip-option:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
+.chip-option:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.chip-option.selected { background: var(--color-accent-fill); border-color: var(--color-accent-fill); color: #fff; }
+.chip-option.selected::before { content: '✓ '; } /* marca extra para no depender solo del color */
+
+.pref-empty { font-size: 0.85rem; color: var(--color-mid); margin: 0; line-height: 1.5; }
 
 /* baja de la cuenta */
 .danger-zone {
