@@ -38,6 +38,8 @@ test.describe.serial('Usuario registrado', () => {
   test('recomienda un lugar, la edita y la borra', async ({ page }) => {
     await login(page);
     await page.locator('app-place-card').first().click();
+    // se espera al detalle antes de leer el título: si no, se lee el de la home
+    await expect(page).toHaveURL(/\/places\/\d+/);
     placeName = (await page.getByRole('heading', { level: 1 }).innerText()).trim();
 
     // crear: 4 estrellas con opinión
@@ -66,6 +68,7 @@ test.describe.serial('Usuario registrado', () => {
   test('guarda un lugar en favoritos y lo quita desde "Mis favoritos"', async ({ page }) => {
     await login(page);
     await page.getByText(placeName, { exact: true }).click();
+    await expect(page).toHaveURL(/\/places\/\d+/);
     await page.getByRole('button', { name: 'Guardar en favoritos' }).click();
     await expect(page.getByRole('button', { name: 'Quitar de favoritos' })).toBeVisible();
 
