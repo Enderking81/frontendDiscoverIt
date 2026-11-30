@@ -1,5 +1,5 @@
-// ambiente de producción: la URL se reemplaza por la del backend desplegado
+// ambiente de producción: la API desplegada en Render
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:3000/api'
+  apiUrl: 'https://discoverit-api.onrender.com/api'
 };
