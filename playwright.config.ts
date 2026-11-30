@@ -9,7 +9,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: {
-    baseURL: 'http://localhost:4200',
+    baseURL: process.env['E2E_BASE_URL'] ?? 'http://localhost:4200',
     channel: 'chrome', // usa el Chrome instalado, no hace falta descargar navegadores
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
@@ -19,7 +19,8 @@ export default defineConfig({
     // en celular se repiten los controles de calidad y la navegación del invitado
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, testMatch: /(quality|guest-navigation)\.spec\.ts/ }
   ],
-  webServer: [
+  // si se prueba un ambiente ya desplegado (E2E_BASE_URL) no hace falta levantar nada local
+  webServer: process.env['E2E_BASE_URL'] ? undefined : [
     {
       command: 'npm start',
       cwd: '../backendDiscoverIt',

@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-// los e2e usan la API real para preparar y limpiar datos (el admin sale del .env del backend)
-export const API = 'http://localhost:3000/api';
+// los e2e usan la API real para preparar y limpiar datos
+// por defecto apuntan al backend local; con E2E_API_URL, ADMIN_EMAIL y ADMIN_PASSWORD se pueden correr contra otro ambiente
+export const API = process.env['E2E_API_URL'] ?? 'http://localhost:3000/api';
 
 function backendEnv(key: string): string {
+  const fromProcess = process.env[key];
+  if (fromProcess) return fromProcess;
   const env = readFileSync(resolve(__dirname, '../../../backendDiscoverIt/.env'), 'utf8');
   const match = env.match(new RegExp(`^${key}=(.*)$`, 'm'));
   if (!match) throw new Error(`Falta ${key} en el .env del backend`);

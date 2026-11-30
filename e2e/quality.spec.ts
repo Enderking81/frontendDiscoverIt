@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { adminCredentials, apiLogin } from './support/api';
+import { API, adminCredentials, apiLogin } from './support/api';
 
 const PUBLIC_PAGES = ['/', '/login', '/register'];
 
@@ -28,7 +28,7 @@ test.describe('Calidad', () => {
     test(`${path} (como admin) no tiene problemas de accesibilidad graves`, async ({ page }) => {
       const { email, password } = adminCredentials();
       const token = await apiLogin(email, password);
-      const user = await (await fetch('http://localhost:3000/api/users/me', { headers: { Authorization: `Bearer ${token}` } })).json();
+      const user = await (await fetch(`${API}/users/me`, { headers: { Authorization: `Bearer ${token}` } })).json();
       await page.addInitScript(([t, u]) => {
         localStorage.setItem('discoverit_token', t);
         localStorage.setItem('discoverit_user', u);
