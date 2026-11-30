@@ -1,0 +1,10 @@
+
+/* pie con la atribución de datos y fotos */
+.credits {
+  padding: 1.5rem 1rem 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-soft);
+}
+.credits a { color: inherit; text-decoration: underline; }
+.credits a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
